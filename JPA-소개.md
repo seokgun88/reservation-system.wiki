@@ -1,5 +1,3 @@
-# JPA(Java Persistence API)
-
 ## JPA 소개
 > - Java 진영에서 만든 ORM(Object Relational Mapping) 기술 표준
 > - 어플리케이션과 JDBC 사이에서 동작
