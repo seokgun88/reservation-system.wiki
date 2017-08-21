@@ -41,5 +41,4 @@ hibernate-jpa-2.1-api |  JPA 2.1 표준 API를 모아둔 라이브러리
 - 다른 데이터베이스로 손쉽게 교체할 수 있다.
 - SQL 표준을 지키지 않거나 특정 데이터베이스만의 고유한 기능을 JPA에서는 "Dialect(방언)"이라고 한다.
 
-출처 및 참조
-https://ultrakain.gitbooks.io/jpa/content/chapter2/chapter2.html
+출처 및 참조: https://ultrakain.gitbooks.io/jpa/content/chapter2/chapter2.html
