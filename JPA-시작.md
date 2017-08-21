@@ -31,6 +31,11 @@ hibernate-jpa-2.1-api |  JPA 2.1 표준 API를 모아둔 라이브러리
 ### ■ 하이버네이트 설정
    - hibernate.dialect : 데이터베이스 방언 설정
 
+```
+<property name="hibernate.dialect" value="org.hibernate.dialect.MySQL5Dialect" />
+```
+> [DB 종류에 따른 Dialect Value](https://docs.jboss.org/jbossas/docs/Server_Configuration_Guide/beta500/html/ch13s07.html)
+
 ### ■ 데이터베이스 방언
 - JPA는 특정 데이터베이스에 종속적이지 않은 기술.
 - 다른 데이터베이스로 손쉽게 교체할 수 있다.
