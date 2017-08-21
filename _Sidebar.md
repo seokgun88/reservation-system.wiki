@@ -6,4 +6,4 @@
 - [[JPA 환경 설정|https://github.com/seokgun88/reservation-system/wiki/JPA-환경-설정]]
 
 
-## [[QnA|https://github.com/seokgun88/reservation-system/wiki/qna]]
+## [[QnA|https://github.com/seokgun88/reservation-system/wiki/qna%5BJPA%5D]]
