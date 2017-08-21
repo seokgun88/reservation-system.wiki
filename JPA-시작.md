@@ -1,6 +1,6 @@
 ### [설정 관련한 상세 정보](https://medium.com/@oopchoi/jpa-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-fc443b647ec8)
 
-### JPA 구현체인 하이버네이트 라이브러리
+## 1. JPA 구현체인 하이버네이트 라이브러리
 라이브러리 | 설명
 --- | ---
 hibernate-core | 하이버네이트 라이브러리
@@ -8,3 +8,15 @@ hibernate-entity-manager | 하이버네이트가 JPA 구현체로 동작하도�
 hibernate-jpa-2.1-api |  JPA 2.1 표준 API를 모아둔 라이브러리
 
 > hibernate-entity-manager가 deprecated 되었다. 대신에 hibernate-core를 사용하라고 한다.(2017-08-22)
+
+## 2. persistence.xml 설정
+- JPA는 persistence.xml을 사용해서 필요한 설정 정보를 관리한다.
+- META-INF/persistence.xml가 클래스 패스에 경로에 있으면 별도의 설정없이 JPA를 인식한다.
+
+### ■ JPA 표준 속성
+   - javax.persistence.jdbc.driver : JDBC 드라이버
+   - javax.persistence.jdbc.user : 데이터베이스 접속 아이디
+   - javax.persistence.jdbc.password : 데이터베이스 접속 비밀번호
+   - javax.persistence.jdbc.url : 데이터베이스 접속 URL
+### ■ 하이버네이트 설정
+   - hibernate.dialect : 데이터베이스 방언 설정
