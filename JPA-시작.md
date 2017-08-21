@@ -1,0 +1,1 @@
+### [설정 관련한 상세 정보](https://medium.com/@oopchoi/jpa-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D-fc443b647ec8)
