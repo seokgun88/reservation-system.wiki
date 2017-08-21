@@ -1,0 +1,184 @@
+> 매핑한 엔티티를 엔티티 매니저를 통해 어떻게 사용하는지
+
+## 1. EntityManagerFactory와 EntityManager
+> 데이터베이스를 하나만 사용하는 어플리케이션은 일반적으로 *EntityManagerFactory*를 하나만 생성한다.
+
+### ■ EntityMangerFactory
+```java
+// 비용이 아주 많이 든다.
+//엔티티 매니저 팩토리 생성
+EntityManagerFactory emf = Persistence.createEntityManagerFactor
+y("jpabook");
+```
+
+- 만드는 비용이 상당히 크기 때문에, 한 개만 만들어서 어플리케이션 전체에서 공유하도록 설계하자.~~(궁금: 더 알아보기)~~
+- 여러 스레드가 동시에 접근해도 안전하여, 서로 다른 스레드 간 공유가 가능하다.(thread-safe)
+
+### ■ EntityManager
+
+```java
+// 엔티티 매니저 생성, 비용이 거의 안든다.
+EntityManager em = emf.createEntityManager(); //엔티티 매니저 생성
+```
+
+- 여러 스레드가 동시에 접근하면 동시성 문제가 발생하므로, 스레드 간에 절대 공유하면 안된다.
+- 따라서, 데이터베이스 연결이 필요한 시점까지 커넥션을 얻지 않는다.
+
+## 2. 영속성 컨텍스트(Persistence context)란?
+> **엔티티(Entity)를 영구 저장하는 환경**을 말한다.<br>
+> 정확하게는, 엔티티 매니저를 사용해서 엔티티를 저장하거나 조회하면,<br>
+ 엔티티 매니저가 영속성 컨텍스트에 엔티티를 보관하고 관리하는 논리적인 개념에 가깝다.
+
+```
+em.persist(member);
+```
+
+- 엔티티 매니저를 생성할 때 하나가 만들어진다.
+- 엔티티 매니저를 통해서 영속성 컨텍스트에 접근할 수 있고, 영속성 컨텍스트를 관리할 수 있다.
+
+## 3. 엔티티의 생명주기 
+상태 | 내용
+--- | --- 
+비영속(new/transient) | 영속성 컨텍스트와 전혀 관계가 없는 상태
+영속(managed) | 영속성 컨텍스트에 저장된 상태
+준영속(detached) | 영속성 컨텍스트에 저장되었다가 분리된 상태
+삭제(removed) | 삭제된 상태
+
+![alt Entity Life-cycle](https://github.com/seokgun88/reservation-system/blob/C_YG/_images/jpa_%EC%97%94%ED%8B%B0%ED%8B%B0_%EC%83%9D%EB%AA%85%EC%A3%BC%EA%B8%B0.jpg "엔티티 생명주기")
+
+### ■ 비영속(new/transient)
+- 순수한 객체 상태이며, 아직 저장하지 않았다.
+- **영속성 컨텍스트나 데이터베이스와 전혀 관련이 없는 상태**이다.
+
+```java
+// 객체를 생성한 상태(비영속)
+Member member = new Member();
+member.setId(100L);
+member.setUsername("회원1");
+```
+
+### ■ 영속(managed)
+- 엔티티 매니저를 통해서 엔티티를 영속성 컨텍스트에 저장하였을 때, 영속성 컨텍스트가 관리하는 엔티티는 영속 상태에 있다고 한다.
+- 즉, 엔티티가 **영속성 컨텍스트에 의해 관리되는 상태**가 영속 상태이다.
+- ORM을 사용해서 조회한 엔티티 도 영속성 컨텍스트가 관리하는 영속 상태 이다.
+
+```java
+// 객체를 저장한 상태(영속)
+em.persist(member);
+```
+
+### ■ 비영속 -> 영속 예제
+```java
+public Member persistence (Member memberPojo) {
+  // 파라미터로 받은 memberPojo는 아직까지 순수한 엔티티 이다.
+  // (영속성 컨텍스트와는 전혀 관계가 없다.)
+  Session session = sessionFactory.getCurrentSession();
+
+  // 아래 과정을 통해서 memberPojo 객체는 영속화 되었다.
+  // 이후 코드부터는 영속성 컨텍스트에 의해 관리된다. (영속객체가 되었다.)
+  session.persist(memberPojo);
+
+  return memberPojo;
+}
+
+// hibernate로 조회한 엔티티도 영속 상태이다.
+@Autowried SessionFactory sessionFactory
+...
+
+public Member getMember(Long id) {
+  Session session = sessionFactory.getCurrentSession();
+
+  // 영속화 된 상태의 Member Entity
+  Member member = session.createCriteria(Member.class)
+         .add(Restrictions.eq("id", id))
+         .uniqueResult();
+
+  return member
+}
+```
+
+- 영속 상태의 Entity의 setter 메소드를 호출하면 트랜잭션이 끝나는 순간 DB에 결과가 반영된다.
+
+### ■ 준영속 
+- 영속성 컨텍스트가 관리하던 영속 상태의 엔티티를 영속성 컨텍스트가 관리하지 않으면 **준영속 상태**가 된다.
+- em.detach(): 준영속 상태 명시적 호출.
+- em.close(): 영속성 컨텍스트를 닫음.
+- em.clear(): 영속성 컨텍스트 초기화.
+
+```java
+// 회원 엔티티를 영속성 컨텍스트에서 분리, 준영속 상태
+em.detach(member);
+```
+~~(궁금: 왜 존재하는 걸까?)~~
+
+### ■ 삭제
+- 엔티티가 영속성 컨텍스트와 데이터베이스에서 삭제된 상태
+
+```java
+// 객체를 삭제한 상태(삭제)
+em.remove(member);
+```
+
+## 4. 영속성 컨텍스트의 특징
+
+- 영속성 컨텍스트와 식별자 값
+   - 영속성 컨텍스트는 엔티티를 식별자 값(@id로 테이블의 기본 키와 매핑한 값)으로 구분한다.
+     <br>(key-value로 관리하는데 이때 key값이 @Id 값이 된다.)
+   - 영속 상태는 식별자 값이 반드시 있어야 한다.
+     <br> (식별자 값이 없으면 예외가 발생한다.)
+- 영속성 컨텍스트와 데이터베이스 저장
+   - JPA는 보통 트랜잭션을 커밋하는 순간 영속성 컨텍스트에 새로 저장된 엔티티를 데이터베이스에 반영한다.
+   - 이 과정을 플러시(flush)라고 한다.
+- 플러시(flush)
+   - 플러시는 영속성 컨텍스트의 변경 내용을 데이터베이스에 동기화하는 작업인데 이때 등록, 수정, 삭제한 엔티티를 데이터베이스에 반영한다. 
+   플러시를 영속성 컨텍스트에 보관된 엔티티를 지운다고 생각하면 안 된다! 
+   **영속성 컨텍스트에서 변경된 내용을 데이터베이스에 동기화 하는것이 플러시다.**
+
+- 영속성 컨텍스트가 엔티티를 관리하는 것의 장점
+   - 1차 캐시
+   - 동일성 보장
+   - 트랜잭션을 지원하는 쓰기 지연
+   - 변경 감지
+   - 지연 로딩
+
+### 1차 캐시
+- 영속성 컨텍스트가 내부에 갖고 있는 캐시
+- 영속 상태의 엔티티는 모두 이곳에 저장된다.
+
+```
+영속성 컨텍스트 내부에 Map이 하나 있다.
+키는 @Id로 매핑한 식별자이고 값은 엔티티 인스턴스이다.
+```
+
+### 동일성 보장
+
+```
+Member a = em.find(Member.class, "member1");
+Member b = em.find(Member.class, "member1");
+System.out.println(a == b); // 동일성 비교
+```
+
+- 결과는 "참"
+- 둘은 같은 인스턴스
+- 영속성 컨텍스트는 성능상 이점과 엔티티의 동일성을 보장한다.
+
+### 트랜잭션을 지원하는 쓰기 지연(?)
+
+- 엔티티 매니저는 트랜잭션을 커밋하기 직전까지 데이터베이스의 엔티티를 저장하지 않는다.
+- 내부 쿼리 저장소에 SQL을 차곡차곡 모아두고 있다가, 트랜잭션 커밋할 때 모아둔 쿼리를 데이터베이스에 보낸다.
+
+### 변경 감지
+
+- JPA는 엔티티를 수정할 때는 단순히 엔티티를 조회해서 데이터만 변경 하면 된다.
+- update()라는 메소드가 없고, 변경 감지 기능을 사용해서 데이타베이스에 자동 반영된다.
+
+> 변경감지는 영속성 컨텍스트가 관리하는 영속 상태의 엔티티에만 적용된다.
+
+### 지연 로딩 
+- 실제 객체 대신 프록시 객체를 로딩해두고, 
+해당 객체를 실제 사용할 때 영속성 컨텍스트를 통해 데이터를 불러오는 방법
+
+
+출처 및 참조: 
+1. https://ultrakain.gitbooks.io/jpa/content/chapter3/chapter3.1.html
+2. http://wckhg89.tistory.com/10
