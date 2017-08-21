@@ -1,1 +1,1 @@
-Created by 이준열, 이영석, 임수민
+Created by 이준열(LeeJunyeol), 이영석(seokgun88), 임수민(idor1256)
