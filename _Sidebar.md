@@ -1,0 +1,12 @@
+* JPA
+  - [[JpaEntiyManager|https://github.com/slahsk/study/wiki/JPA-EntiyManager]]
+  - [[영속성 컨텍스트|https://github.com/slahsk/study/wiki/JPA-%EC%98%81%EC%86%8D%EC%84%B1-%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8]]
+  - [[플러시(flush)|https://github.com/slahsk/study/wiki/%ED%94%8C%EB%9F%AC%EC%8B%9C(flush)]]
+  - [[준영속|https://github.com/slahsk/study/wiki/%EC%A4%80%EC%98%81%EC%86%8D]]
+  - [[엔티티 맵핑(1)|https://github.com/slahsk/study/wiki/%EC%97%94%ED%8B%B0%ED%8B%B0-%EB%A7%B5%ED%95%91(1)]]
+  - [[엔티티 맵핑(2)|https://github.com/slahsk/study/wiki/%EC%97%94%ED%8B%B0%ED%8B%B0-%EB%A7%B5%ED%95%91(2)]]
+  - [[연관관계(일대다, 다대일)|https://github.com/slahsk/study/wiki/%EB%8B%A4%EC%96%91%ED%95%9C-%EC%97%B0%EA%B4%80%EA%B4%80%EA%B3%84-%EB%A7%A4%ED%95%91(1)]]
+  - [[연관관계(일대일)|https://github.com/slahsk/study/wiki/%EB%8B%A4%EC%96%91%ED%95%9C-%EC%97%B0%EA%B4%80%EA%B4%80%EA%B3%84-%EB%A7%A4%ED%95%91(2)]]
+  - [[연관관계(다대다)|https://github.com/slahsk/study/wiki/%EB%8B%A4%EC%96%91%ED%95%9C-%EC%97%B0%EA%B4%80%EA%B4%80%EA%B3%84-%EB%A7%A4%ED%95%91(3)]]
+  - [[연관관계(다대다:복합키)|https://github.com/slahsk/study/wiki/%EB%8B%A4%EC%96%91%ED%95%9C-%EC%97%B0%EA%B4%80%EA%B4%80%EA%B3%84-%EB%A7%A4%ED%95%91(4)]]
+  - [[연관관계(다대다:대리키)|https://github.com/slahsk/study/wiki/%EB%8B%A4%EC%96%91%ED%95%9C-%EC%97%B0%EA%B4%80%EA%B4%80%EA%B3%84-%EB%A7%A4%ED%95%91(5)]]
