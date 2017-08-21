@@ -13,6 +13,8 @@ hibernate-jpa-2.1-api |  JPA 2.1 표준 API를 모아둔 라이브러리
 - JPA는 persistence.xml을 사용해서 필요한 설정 정보를 관리한다.
 - META-INF/persistence.xml가 클래스 패스에 경로에 있으면 별도의 설정없이 JPA를 인식한다.
 
+> [JPA Setting 링크](https://dzone.com/articles/jpa-tutorial-setting)
+
 ### ■ persistence-unit
 - 일반적으로 연결할 데이타베이스 하나당 영속성 유닛을 등록한다.
 - 고유한 이름을 부여하자.
@@ -38,4 +40,5 @@ hibernate-jpa-2.1-api |  JPA 2.1 표준 API를 모아둔 라이브러리
 페이징 처리
 SQL 표준을 지키지 않거나 특정 데이터베이스만의 고유한 기능을 JPA에서는
 "Dialect(방언)"이라고 한다.
+
 
