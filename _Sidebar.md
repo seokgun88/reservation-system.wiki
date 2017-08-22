@@ -6,8 +6,11 @@
    - [[플러시|https://github.com/seokgun88/reservation-system/wiki/%ED%94%8C%EB%9F%AC%EC%8B%9C]]
    - [[트랜잭션 범위 영속성 컨텍스트|https://github.com/seokgun88/reservation-system/wiki/%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EB%B2%94%EC%9C%84%EC%9D%98-%EC%98%81%EC%86%8D%EC%84%B1-%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8]]
 
-### [[연관관계 매핑|https://github.com/seokgun88/reservation-system/wiki/연관관계-매핑]]
 ### [[엔티티 매핑|https://github.com/seokgun88/reservation-system/wiki/엔티티-매핑]]
+
+### [[연관관계 매핑|https://github.com/seokgun88/reservation-system/wiki/연관관계-매핑]]
+
+### [[프록시|https://github.com/seokgun88/reservation-system/wiki/프록시]]
 
 
 ## [[QnA|https://github.com/seokgun88/reservation-system/wiki/qna%5BJPA%5D]]
