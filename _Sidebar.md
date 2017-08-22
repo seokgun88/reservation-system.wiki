@@ -6,6 +6,7 @@
    - [[플러시|https://github.com/seokgun88/reservation-system/wiki/%ED%94%8C%EB%9F%AC%EC%8B%9C]]
 
 ### [[연관관계 매핑|https://github.com/seokgun88/reservation-system/wiki/연관관계-매핑]]
+### [[엔티티 매핑|https://github.com/seokgun88/reservation-system/wiki/엔티티-매핑]]
 
 
 ## [[QnA|https://github.com/seokgun88/reservation-system/wiki/qna%5BJPA%5D]]
