@@ -14,3 +14,4 @@
 
 
 ## [[QnA|https://github.com/seokgun88/reservation-system/wiki/qna%5BJPA%5D]]
+## [[포탈|https://github.com/seokgun88/reservation-system/wiki/포탈]]
