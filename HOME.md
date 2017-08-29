@@ -15,7 +15,7 @@
 
 ## 기 타
 
-### [[QnA|https://github.com/seokgun88/reservation-system/wiki/qna%5BJPA%5D]]
-### [[참고자료|https://github.com/seokgun88/reservation-system/wiki/포탈]]
+### 1. [[QnA|https://github.com/seokgun88/reservation-system/wiki/qna%5BJPA%5D]]
+### 2. [[참고자료|https://github.com/seokgun88/reservation-system/wiki/포탈]]
 
 
