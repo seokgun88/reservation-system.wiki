@@ -1,3 +1,5 @@
+## [발표자료](https://github.com/seokgun88/reservation-system/blob/C_YG/_docs/JPA_ver2.pdf)
+
 ## 목 차
 
 ### [[JPA란?|https://github.com/seokgun88/reservation-system/wiki/JPA란%3F]]
@@ -15,4 +17,3 @@
 ### [[포탈|https://github.com/seokgun88/reservation-system/wiki/포탈]]
 
 
-## [발표자료]
