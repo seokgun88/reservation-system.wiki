@@ -1,4 +1,4 @@
-### 목 차
+## 목 차
 
 ### [[JPA란?|https://github.com/seokgun88/reservation-system/wiki/JPA란%3F]]
    - [[JPA 환경 설정|https://github.com/seokgun88/reservation-system/wiki/JPA-환경-설정]]
@@ -13,4 +13,4 @@
 ### [[포탈|https://github.com/seokgun88/reservation-system/wiki/포탈]]
 
 
-### [발표자료]
+## [발표자료]
