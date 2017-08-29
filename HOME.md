@@ -13,8 +13,9 @@
 ### 5. [[프록시|https://github.com/seokgun88/reservation-system/wiki/프록시]]
 ### 6. [[스프링 데이터 JPA|https://github.com/seokgun88/reservation-system/wiki/스프링-데이터-JPA]]
 
-### [[QnA|https://github.com/seokgun88/reservation-system/wiki/qna%5BJPA%5D]]
+## 목 차
 
+### [[QnA|https://github.com/seokgun88/reservation-system/wiki/qna%5BJPA%5D]]
 ### [[참고자료|https://github.com/seokgun88/reservation-system/wiki/포탈]]
 
 
