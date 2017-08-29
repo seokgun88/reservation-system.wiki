@@ -11,7 +11,8 @@
 ### 3. [[엔티티 매핑|https://github.com/seokgun88/reservation-system/wiki/엔티티-매핑]]
 ### 4. [[연관관계 매핑|https://github.com/seokgun88/reservation-system/wiki/연관관계-매핑]]
 ### 5. [[프록시|https://github.com/seokgun88/reservation-system/wiki/프록시]]
-### 6. [[스프링 데이터 JPA|https://github.com/seokgun88/reservation-system/wiki/스프링-데이터-JPA]]
+### 6. [[객체지향 쿼리 언어|https://github.com/seokgun88/reservation-system/wiki/객체지향-쿼리-언어]]
+### 7. [[스프링 데이터 JPA|https://github.com/seokgun88/reservation-system/wiki/스프링-데이터-JPA]]
 
 ## 기 타
 
