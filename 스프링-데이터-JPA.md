@@ -135,25 +135,41 @@ public interface ReviewRepository extends JpaRepository<Review, Integer> {
 
 ```
 
+### ■ 주요 메소드
+
+메소드 | 설명 
+--- | --- 
+save(S) | 새로운 엔티티를 저장하고, 이미 있는 엔티티는 수정 
+delete(T) | 엔티티 하나를 삭제. 내부에서 EntityManager.remove() 호출 
+findOne(ID) | 엔티티 하나를 조회. 내부에서 EntityManager.find() 호출 
+getOne(ID) | 엔티티를 프록시에서 조회. 내부에서 EntityManager.getReference() 호출 
+findAll | 모든 엔티티 조회. 정렬이나 페이징 조건 파라미터를 제공할 수 있다. 
 
 
+### 3. 쿼리 메소드 기능
 
+**스프링 데이터 JPA의 마법같은 기능.
+메소드 이름 만으로 쿼리를 생성하는 기능이 있다.**
 
+> 인터페이스 메소드만 선언하면 메소드 이름으로 JPQL 쿼리를 생성해서 실행.
 
+**스프링 데이터 JPA가 제공하는 쿼리 메소드 기능 3가지**
+- 메소드 이름으로 쿼리 생성
+- 메소드 이름으로 JPA NamedQuery 호출
+- @Query 어노테이션을 사용해서 Repository 인터페이스에 쿼리 직접 정의
 
+### 3-1. 메소드 이름으로 쿼리 생성(Query Creation)
 
+```java
+public interface UserRepository extends Repository<User, Long> {
 
+  List<User> findByEmailAddressAndLastname(String emailAddress, String lastname);
+}
+```
+스프링 데이터 JPA가 메소드를 분석하여 JPQ를 생성하고 실행한다.
 
+```
+select u from User u where u.emailAddress = ?1 and u.lastname = ?2
+```
 
-
-
-
-
-
-
-
-
-
-
-
-
+### 3-2. 메소드 이름으로 JPA NamedQueries 사용하기
