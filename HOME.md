@@ -1,6 +1,6 @@
 #### [최종 발표자료](https://github.com/seokgun88/reservation-system/blob/C_YG/_docs/JPA_ver2.pdf)
 
-## 목 차
+## 학습 자료
 
 ### 1. [[JPA란?|https://github.com/seokgun88/reservation-system/wiki/JPA란%3F]]
    - [[JPA 환경 설정|https://github.com/seokgun88/reservation-system/wiki/JPA-환경-설정]]
@@ -13,7 +13,7 @@
 ### 5. [[프록시|https://github.com/seokgun88/reservation-system/wiki/프록시]]
 ### 6. [[스프링 데이터 JPA|https://github.com/seokgun88/reservation-system/wiki/스프링-데이터-JPA]]
 
-## 부 록
+## 기 타
 
 ### [[QnA|https://github.com/seokgun88/reservation-system/wiki/qna%5BJPA%5D]]
 ### [[참고자료|https://github.com/seokgun88/reservation-system/wiki/포탈]]
