@@ -1,3 +1,7 @@
+#### JPQL (Java Persistence Query Language)
+> * JPA는 복잡한 검색 조건을 사용해서 **엔티티 객체를 조회할 수 있는 다양한 쿼리 기술**을 지원함
+> * Criteria, QueryDSL 등은 JPQL을 편리하게 사용하도록 도와주는 기술
+
 ## 2. JPQL
 ### ■ 기본 문법과 쿼리 API
 - SQL과 비슷하게 SELECT, UPDATE, DELETE문을 사용할 수 있음
