@@ -13,6 +13,8 @@
 ### [[프록시|https://github.com/seokgun88/reservation-system/wiki/프록시]]
 
 ### [[객체지향 쿼리 언어|https://github.com/seokgun88/reservation-system/wiki/객체지향-쿼리-언어]]
+   - [[JPQL|https://github.com/seokgun88/reservation-system/wiki/JPQL]]
+   - [[QueryDSL|https://github.com/seokgun88/reservation-system/wiki/QueryDSL]]
 
 ### [[스프링 데이터 JPA|https://github.com/seokgun88/reservation-system/wiki/스프링-데이터-JPA]]
 
