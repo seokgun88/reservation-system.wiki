@@ -15,10 +15,10 @@
 
 ***
 
-### 7. [[QnA|https://github.com/seokgun88/reservation-system/wiki/qna%5BJPA%5D]]
+## [[QnA|https://github.com/seokgun88/reservation-system/wiki/qna%5BJPA%5D]]
 
 ***
 
-### 8. [[참고자료|https://github.com/seokgun88/reservation-system/wiki/포탈]]
+## [[참고자료|https://github.com/seokgun88/reservation-system/wiki/포탈]]
 
 
