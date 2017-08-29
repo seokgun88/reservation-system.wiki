@@ -9,6 +9,8 @@
 ### [[엔티티 매핑|https://github.com/seokgun88/reservation-system/wiki/엔티티-매핑]]
 ### [[연관관계 매핑|https://github.com/seokgun88/reservation-system/wiki/연관관계-매핑]]
 ### [[프록시|https://github.com/seokgun88/reservation-system/wiki/프록시]]
+### [[스프링 데이터 JPA|https://github.com/seokgun88/reservation-system/wiki/스프링-데이터-JPA]]
+
 ### [[QnA|https://github.com/seokgun88/reservation-system/wiki/qna%5BJPA%5D]]
 ### [[포탈|https://github.com/seokgun88/reservation-system/wiki/포탈]]
 
