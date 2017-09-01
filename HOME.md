@@ -1,4 +1,4 @@
-#### [최종 발표자료](https://github.com/seokgun88/reservation-system/blob/C_YG/_docs/JPA_ver2.pdf)
+### [최종 발표자료](https://github.com/seokgun88/reservation-system/blob/C_YG/_docs/JPA_ver2.pdf)
 
 ## 학습 자료
 
